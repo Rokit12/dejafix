@@ -2,7 +2,7 @@
 
 **Theme:** Theme 2 · Agentic support
 **One line:** If one support agent fixed it yesterday, every agent knows it today, in any language.
-**Repository:** https://github.com/<your-account>/dejafix
+**Repository:** https://github.com/Rokit12/dejafix
 **Demo video:** [docs/demo/dejafix.mp4](docs/demo/dejafix.mp4)
 
 ## Problem
