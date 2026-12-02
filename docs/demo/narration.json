@@ -1,0 +1,51 @@
+{
+ "app": "dejafix",
+ "scenes": [
+  {
+   "do": "card",
+   "title": "Déjà Fix",
+   "lines": [
+    "Theme 2 · Agentic support",
+    "If one agent fixed it yesterday, every agent knows it today."
+   ],
+   "say": "Déja Fix. Support teams solve the same problem again and again, often in different languages. Déja Fix gives every support agent a shared Meko memory of fixes that worked. This recording runs on the local Meko stand-in, so it is fast and repeatable. The closing card shows the numbers from the live run on hosted Meko with Claude."
+  },
+  {
+   "do": "step",
+   "step": "load_docs",
+   "say": "First, the product documentation goes into a Meko knowledge base."
+  },
+  {
+   "do": "step",
+   "step": "first_half",
+   "say": "The agents work tickets one to twenty. Most are first reports, so they reason from the docs, test hypotheses, and propose fixes. Language is detected with lingua, and tickets in Spanish or French are translated."
+  },
+  {
+   "do": "step",
+   "step": "review",
+   "say": "A QA agent reviews each fix. Only fixes grounded in the docs and the customer's symptoms are saved to shared memory. The rest wait for a human."
+  },
+  {
+   "do": "step",
+   "step": "second_half",
+   "say": "Tickets twenty one to forty are mostly repeats, some in Spanish and French. Now an agent finds the saved fix in Meko and reuses it, across languages."
+  },
+  {
+   "do": "item",
+   "match": "reuse",
+   "say": "Here is a repeat ticket. The fix came straight from shared memory, so it was faster and used far fewer tokens."
+  },
+  {
+   "do": "card",
+   "title": "Live run · hosted Meko + Claude Sonnet 5.5",
+   "lines": [
+    "Repeat tickets: 5.8 s with Meko vs 6.5 s without",
+    "Tokens on repeat tickets: −54%",
+    "Fix reuse: 75% · correct: 100%",
+    "Escalations: 3 → 0",
+    "Languages detected: 40 of 40"
+   ],
+   "say": "Live, repeat tickets were faster with Meko and used fifty four percent fewer tokens. Seventy five percent of fixes were reused, all of them correct, and escalations went from three to zero."
+  }
+ ]
+}

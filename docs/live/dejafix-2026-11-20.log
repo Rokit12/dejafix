@@ -1,0 +1,36 @@
+meko: cloud | llm: deterministic (no LLM key)
+load_docs: {'added_docs': 3, 'already_present': 0}
+first_half: ok
+review: {'approved': 16, 'rejected': 0}
+second_half: ok
+{
+ "Tickets": {
+  "First-time": 12,
+  "Repeat": 24
+ },
+ "Handle time (agent-min)": {
+  "First-time": 59.0,
+  "Repeat": 15.8
+ },
+ "Tokens / ticket": {
+  "First-time": 239.1,
+  "Repeat": 163.9
+ },
+ "Steps / ticket": {
+  "First-time": 6.3,
+  "Repeat": 3.8
+ },
+ "Solved by reuse": {
+  "First-time": 0.0,
+  "Repeat": 0.75
+ },
+ "Correct fix": {
+  "First-time": 1.0,
+  "Repeat": 1.0
+ },
+ "Human escalations": {
+  "First-time": 2,
+  "Repeat": 0
+ }
+}
+Cross-agent reuse: 18 tickets solved with a fix another agent learned. Tokens: estimated from the exact prompts. Handle time uses a fixed per-action effort model (see README).

@@ -1,0 +1,84 @@
+# dejafix live run: hosted Meko (Standard tier) + claude-sonnet-5-5, started 2026-12-01T00:29:45Z
+meko: cloud | llm: claude-sonnet-5-5
+load_docs: {'added_docs': 0, 'already_present': 3}
+first_half: ok
+review: {'approved_by_qa': 16, 'left_for_human': 0}
+second_half: ok
+{
+ "Tickets": {
+  "First-time": 12,
+  "Repeat": 24
+ },
+ "Handle time (s, measured)": {
+  "First-time": 8.6,
+  "Repeat": 5.8
+ },
+ "Effort model (agent-min)": {
+  "First-time": 59.0,
+  "Repeat": 15.8
+ },
+ "Tokens / ticket": {
+  "First-time": 1187.5,
+  "Repeat": 626.3
+ },
+ "Steps / ticket": {
+  "First-time": 4.0,
+  "Repeat": 3.2
+ },
+ "Solved by reuse": {
+  "First-time": 0.0,
+  "Repeat": 0.75
+ },
+ "Correct fix": {
+  "First-time": 1.0,
+  "Repeat": 1.0
+ },
+ "Human escalations": {
+  "First-time": 2,
+  "Repeat": 0
+ }
+}
+Cross-agent reuse: 18 tickets solved with a fix another agent learned. Tokens: Claude usage. Handle time = measured wall clock (Meko calls included) + model latency measured; human escalation time is not included (counted as escalations). QA agent approved 16 fixes (0 later scored wrong); 0 left for a human.
+
+BASELINE (no shared memory):
+load_docs: {'added_docs': 3, 'already_present': 0}
+first_half: ok
+review: {'approved_by_qa': 16, 'left_for_human': 0}
+second_half: ok
+{
+ "Tickets": {
+  "First-time": 12,
+  "Repeat": 24
+ },
+ "Handle time (s, measured)": {
+  "First-time": 6.1,
+  "Repeat": 6.5
+ },
+ "Effort model (agent-min)": {
+  "First-time": 72.5,
+  "Repeat": 70.6
+ },
+ "Tokens / ticket": {
+  "First-time": 1297.2,
+  "Repeat": 1358.0
+ },
+ "Steps / ticket": {
+  "First-time": 2.8,
+  "Repeat": 2.9
+ },
+ "Solved by reuse": {
+  "First-time": 0.0,
+  "Repeat": 0.0
+ },
+ "Correct fix": {
+  "First-time": 1.0,
+  "Repeat": 0.96
+ },
+ "Human escalations": {
+  "First-time": 2,
+  "Repeat": 3
+ }
+}
+llm: claude-sonnet-5-5 · 95 model calls · 0 fallbacks
+llm: claude-sonnet-5-5 · 80 model calls · 0 fallbacks
+# exit 0 after 646s

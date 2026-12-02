@@ -1,0 +1,91 @@
+1
+00:00:01,206 --> 00:00:01,879
+Déja Fix.
+
+2
+00:00:01,879 --> 00:00:06,252
+Support teams solve the same problem again and again, often in different languages.
+
+3
+00:00:06,252 --> 00:00:10,962
+Déja Fix gives every support agent a shared Meko memory of fixes that worked.
+
+4
+00:00:10,962 --> 00:00:15,672
+This recording runs on the local Meko stand-in, so it is fast and repeatable.
+
+5
+00:00:15,672 --> 00:00:18,363
+The closing card shows the numbers from the
+
+6
+00:00:18,363 --> 00:00:20,718
+live run on hosted Meko with Claude.
+
+7
+00:00:21,422 --> 00:00:24,862
+First, the product documentation goes into a Meko knowledge base.
+
+8
+00:00:25,564 --> 00:00:28,073
+The agents work tickets one to twenty.
+
+9
+00:00:28,073 --> 00:00:30,941
+Most are first reports, so they reason from
+
+10
+00:00:30,941 --> 00:00:33,451
+the docs, test hypotheses, and propose fixes.
+
+11
+00:00:33,451 --> 00:00:38,112
+Language is detected with lingua, and tickets in Spanish or French are translated.
+
+12
+00:00:38,814 --> 00:00:40,781
+A QA agent reviews each fix.
+
+13
+00:00:40,781 --> 00:00:43,404
+Only fixes grounded in the docs and the
+
+14
+00:00:43,404 --> 00:00:45,699
+customer's symptoms are saved to shared memory.
+
+15
+00:00:45,699 --> 00:00:47,666
+The rest wait for a human.
+
+16
+00:00:48,369 --> 00:00:52,788
+Tickets twenty one to forty are mostly repeats, some in Spanish and French.
+
+17
+00:00:52,788 --> 00:00:57,547
+Now an agent finds the saved fix in Meko and reuses it, across languages.
+
+18
+00:00:58,249 --> 00:00:59,810
+Here is a repeat ticket.
+
+19
+00:00:59,810 --> 00:01:02,307
+The fix came straight from shared memory, so
+
+20
+00:01:02,307 --> 00:01:04,803
+it was faster and used far fewer tokens.
+
+21
+00:01:05,506 --> 00:01:10,347
+Live, repeat tickets were faster with Meko and used fifty four percent fewer tokens.
+
+22
+00:01:10,347 --> 00:01:13,460
+Seventy five percent of fixes were reused, all of
+
+23
+00:01:13,460 --> 00:01:16,572
+them correct, and escalations went from three to zero.
