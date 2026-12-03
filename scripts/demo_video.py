@@ -78,6 +78,27 @@ CARD_JS = """([title, lines]) => {
 }"""
 UNCARD_JS = "() => { const c = document.getElementById('demo-card'); if (c) c.remove(); }"
 
+# A terminal window for transcript excerpts. Line prefixes: "$ " command, "+ " good, "! " bad,
+# "* " highlight, "# " dim comment; anything else plain. Lines appear one after another.
+TERM_JS = """([title, lines, step]) => {
+  let c = document.getElementById('demo-card');
+  if (!c) { c = document.createElement('div'); c.id = 'demo-card'; document.body.appendChild(c); }
+  c.style.cssText = 'position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;' +
+    'background:#0a0e16;font:400 21px/1.55 "DejaVu Sans Mono",monospace';
+  const esc = t => t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  const col = {'$ ':'#e8edf6','+ ':'#7fd18b','! ':'#ff8a7a','* ':'#f2a65a','# ':'#7d8aa3'};
+  const rows = lines.map((l, i) => {
+    const k = l.slice(0, 2), c2 = col[k] || '#c9d3e3', body = col[k] && k !== '$ ' ? l.slice(2) : l;
+    return `<div style="color:${c2};opacity:0;animation:tl .25s ${i * step}ms forwards;white-space:pre-wrap">${esc(body) || '&nbsp;'}</div>`;
+  }).join('');
+  c.innerHTML = `<style>@keyframes tl{to{opacity:1}}</style>
+   <div style="width:1140px;background:#121a28;border:1px solid #26324a;border-radius:12px;overflow:hidden;box-shadow:0 20px 60px #0008">
+    <div style="padding:12px 18px;background:#1a2436;color:#9fb0cc;font:600 17px system-ui,sans-serif;display:flex;gap:8px;align-items:center">
+     <span style="width:12px;height:12px;border-radius:50%;background:#ff6b5e"></span><span style="width:12px;height:12px;border-radius:50%;background:#f5bf4f"></span><span style="width:12px;height:12px;border-radius:50%;background:#5ccb5f"></span>
+     <span style="margin-left:14px">${esc(title)}</span></div>
+    <div style="padding:24px 30px 30px">${rows}</div></div>`;
+}"""
+
 
 def main() -> None:
     ap = argparse.ArgumentParser()
@@ -122,6 +143,9 @@ def main() -> None:
                 kind = sc.get("do", "none")
                 if kind == "card":
                     page.evaluate(CARD_JS, [sc["title"], sc.get("lines", [])])
+                elif kind == "term":
+                    step_ms = int(min(900, max(150, sc["dur"] * 600 / max(1, len(sc["lines"])))))
+                    page.evaluate(TERM_JS, [sc["title"], sc["lines"], step_ms])
                 else:
                     page.evaluate(UNCARD_JS)
                 if kind == "step":

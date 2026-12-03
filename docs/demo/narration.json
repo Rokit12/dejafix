@@ -6,9 +6,18 @@
    "title": "Déjà Fix",
    "lines": [
     "Theme 2 · Agentic support",
-    "If one agent fixed it yesterday, every agent knows it today."
+    "Never solve it twice."
    ],
-   "say": "Déja Fix. Support teams solve the same problem again and again, often in different languages. Déja Fix gives every support agent a shared Meko memory of fixes that worked. This recording runs on the local Meko stand-in, so it is fast and repeatable. The closing card shows the numbers from the live run on hosted Meko with Claude."
+   "say": "Déjà Fix. Support teams solve the same problem again and again. A specialist cracks an issue on Monday, and on Tuesday another agent starts from scratch. When the same issue arrives in Spanish or French, it looks brand new. Every repeat costs tokens, time, and often a human escalation."
+  },
+  {
+   "do": "card",
+   "title": "The idea",
+   "lines": [
+    "Search memory first.",
+    "Save only what was verified."
+   ],
+   "say": "Déjà Fix gives every support agent one shared memory in Meko. Agents search it for a verified fix before working a ticket, and a fix joins the memory only after review. This recording runs on the offline copy of Meko, so you can repeat it. The live numbers come at the end."
   },
   {
    "do": "step",
@@ -18,34 +27,90 @@
   {
    "do": "step",
    "step": "first_half",
-   "say": "The agents work tickets one to twenty. Most are first reports, so they reason from the docs, test hypotheses, and propose fixes. Language is detected with lingua, and tickets in Spanish or French are translated."
+   "say": "Tickets one to twenty arrive. Intake detects each ticket's language with lingua. Triage searches Meko for verified fixes, the docs and past tickets, all at once. Most problems are new, so a specialist tests possible causes against the docs, and a human lead takes what the docs don't cover."
+  },
+  {
+   "do": "item",
+   "match": "T-1018",
+   "say": "Here is one the docs didn't cover. A customer can't add users because of a seat limit error. The human lead found the cause: deactivated users still count until they are removed."
   },
   {
    "do": "step",
    "step": "review",
-   "say": "A QA agent reviews each fix. Only fixes grounded in the docs and the customer's symptoms are saved to shared memory. The rest wait for a human."
+   "say": "Next, the review gate. A separate, read only QA agent checks each proposed fix against the docs itself. Only approved fixes are saved to shared memory. Anything else waits for a human."
   },
   {
    "do": "step",
    "step": "second_half",
-   "say": "Tickets twenty one to forty are mostly repeats, some in Spanish and French. Now an agent finds the saved fix in Meko and reuses it, across languages."
+   "say": "Tickets twenty one to forty are mostly repeats, many in Spanish and French. Now triage finds verified fixes in memory, and tier one agents reuse them."
   },
   {
    "do": "item",
-   "match": "reuse",
-   "say": "Here is a repeat ticket. The fix came straight from shared memory, so it was faster and used far fewer tokens."
+   "match": "T-1037",
+   "say": "Here is the payoff. A Spanish ticket with the same seat limit error. Triage found the human lead's fix from the English ticket, and a tier one agent answered in Spanish, with a third of the tokens."
+  },
+  {
+   "do": "term",
+   "title": "pytest · language detection",
+   "lines": [
+    "$ python -m pytest -q dejafix/test_dejafix.py -k language",
+    "# test_language_detected_from_text_not_label:",
+    "#   all 40 tickets: detect_language(subject + body) == true language",
+    "#   a Spanish ticket given a wrong \"en\" label is still detected as es",
+    "+ 1 passed",
+    "",
+    "* tickets: en 28 · es 7 · fr 5"
+   ],
+   "say": "Languages are detected from the text, not from a label. lingua gets all forty tickets right, and a test hands intake a wrong label to prove it isn't used. In the live run, Claude translated the twelve Spanish and French tickets for search, and wrote each reply in the customer's language."
+  },
+  {
+   "do": "term",
+   "title": "dejafix live run · hosted Meko + claude-sonnet-5-5 · Dec 1, 2026",
+   "lines": [
+    "# with Meko",
+    "review: {'approved_by_qa': 16, 'left_for_human': 0}",
+    "+ Solved by reuse (repeat):    75%",
+    "+ Tokens / ticket (repeat):    626",
+    "+ Human escalations (repeat):  0",
+    "+ Handle time (repeat):        5.8 s",
+    "# baseline, no shared memory",
+    "! Tokens / ticket (repeat):    1,358",
+    "! Human escalations (repeat):  3",
+    "! Handle time (repeat):        6.5 s",
+    "* llm: claude-sonnet-5-5 · 95 model calls · 0 fallbacks"
+   ],
+   "say": "Now the real run, on hosted Meko with every agent call made by Claude. The QA agent approved sixteen fixes. On repeat tickets, three quarters were solved by reusing a verified fix. Tokens per ticket fell from about thirteen hundred and sixty to about six hundred and thirty, and human escalations from three to zero."
   },
   {
    "do": "card",
-   "title": "Live run · hosted Meko + Claude Sonnet 5.5",
+   "title": "Live results · hosted Meko + Claude Sonnet 5.5",
    "lines": [
-    "Repeat tickets: 5.8 s with Meko vs 6.5 s without",
-    "Tokens on repeat tickets: −54%",
-    "Fix reuse: 75% · correct: 100%",
-    "Escalations: 3 → 0",
-    "Languages detected: 40 of 40"
+    "Tokens per repeat ticket: 1,358 → 626 (−54%)",
+    "Solved by reuse: 0% → 75%",
+    "Correct fix: 96% → 100%",
+    "Human escalations: 3 → 0",
+    "Handle time: 6.5 s → 5.8 s"
    ],
-   "say": "Live, repeat tickets were faster with Meko and used fifty four percent fewer tokens. Seventy five percent of fixes were reused, all of them correct, and escalations went from three to zero."
+   "say": "Fixes were also more often right, ninety six percent without memory against one hundred percent with it. And repeat tickets were faster, five point eight seconds against six point five, after we ran the independent lookups in parallel."
+  },
+  {
+   "do": "card",
+   "title": "What is not done yet",
+   "lines": [
+    "The tickets are synthetic: 40, for one SaaS product",
+    "Time saved per ticket is small; most of the gain is tokens and escalations",
+    "The QA reviewer is also a model; a code check on the docs is the backstop"
+   ],
+   "say": "To be clear about the limits: the tickets are synthetic. Time saved per ticket is small, and most of the gain is tokens and escalations. And the reviewer is also a model, so a check in code, that the fix is grounded in the docs, is the backstop."
+  },
+  {
+   "do": "card",
+   "title": "Déjà Fix",
+   "lines": [
+    "Solve it once. Every agent remembers, in every language.",
+    "github.com/Rokit12/dejafix"
+   ],
+   "say": "Déja Fix. Solve it once, and every agent remembers, in every language. The code, tests, and live logs are on GitHub."
   }
  ]
 }

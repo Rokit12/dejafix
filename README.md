@@ -80,14 +80,11 @@ The model wrote every reply and tested each candidate cause, and the QA agent (a
 **Dec 1 rerun with lingua and parallel lookups** ([log](docs/live/dejafix-live-claude-2026-12-01.log)): repeat tickets now take **5.8 s with Meko against 6.5 s without**, so Meko is faster in real seconds on hosted Meko (it was slower before the two independent lookups ran in parallel). Tokens −54% (626 vs 1,358), 75% reuse, 100% correct, escalations 3 → 0. lingua identified the language of all 40 tickets, and the model translated the 12 Spanish and French ones for retrieval.
 
 ## Demo video
-[docs/demo/dejafix.mp4](docs/demo/dejafix.mp4): narrated, captioned walk-through of every step (captions also in [dejafix.srt](docs/demo/dejafix.srt)). It is recorded from the dashboard on the local Meko stand-in, so anyone can regenerate it, and ends on the numbers from the live run on hosted Meko with Claude.
+[docs/demo/dejafix.mp4](docs/demo/dejafix.mp4): 2:58, narrated and captioned. Regenerate it with:
 ```bash
 python scripts/demo_video.py          # add --live to record against hosted Meko and the model
 ```
-Narration is in `docs/demo/narration.json`. The voice is Piper (`pip install piper-tts`, set `PIPER_VOICE` to an .onnx voice), or espeak-ng if Piper is not installed. Needs ffmpeg and playwright's Chromium.
-
-Shot list for a longer hand-recorded version:
-Load docs → tickets 1–20 (open a "from docs" ticket: diagnostics, proposal pending) → QA review (open a ticket: "QA review: approve · section: …"; one memory card appears per fix) → tickets 21–40 (open a Spanish repeat: triage finds the fix learned by the specialist, tier-1 applies it without a diagnosis) → scoreboard and baseline → replay a ticket from its Meko trace.
+Needs ffmpeg, playwright's Chromium, and Piper (`pip install piper-tts`, set `PIPER_VOICE` to an .onnx voice) or espeak-ng.
 
 ## Run
 ```bash

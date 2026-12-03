@@ -1,91 +1,207 @@
 1
-00:00:01,206 --> 00:00:01,879
-Déja Fix.
+00:00:01,145 --> 00:00:01,882
+Déjà Fix.
 
 2
-00:00:01,879 --> 00:00:06,252
-Support teams solve the same problem again and again, often in different languages.
+00:00:01,882 --> 00:00:05,195
+Support teams solve the same problem again and again.
 
 3
-00:00:06,252 --> 00:00:10,962
-Déja Fix gives every support agent a shared Meko memory of fixes that worked.
+00:00:05,195 --> 00:00:08,141
+A specialist cracks an issue on Monday, and
 
 4
-00:00:10,962 --> 00:00:15,672
-This recording runs on the local Meko stand-in, so it is fast and repeatable.
+00:00:08,141 --> 00:00:10,718
+on Tuesday another agent starts from scratch.
 
 5
-00:00:15,672 --> 00:00:18,363
-The closing card shows the numbers from the
+00:00:10,718 --> 00:00:15,504
+When the same issue arrives in Spanish or French, it looks brand new.
 
 6
-00:00:18,363 --> 00:00:20,718
-live run on hosted Meko with Claude.
+00:00:15,504 --> 00:00:19,185
+Every repeat costs tokens, time, and often a human escalation.
 
 7
-00:00:21,422 --> 00:00:24,862
-First, the product documentation goes into a Meko knowledge base.
+00:00:19,889 --> 00:00:23,253
+Déjà Fix gives every support agent one shared memory in Meko.
 
 8
-00:00:25,564 --> 00:00:28,073
-The agents work tickets one to twenty.
+00:00:23,253 --> 00:00:26,311
+Agents search it for a verified fix before working a
 
 9
-00:00:28,073 --> 00:00:30,941
-Most are first reports, so they reason from
+00:00:26,311 --> 00:00:29,369
+ticket, and a fix joins the memory only after review.
 
 10
-00:00:30,941 --> 00:00:33,451
-the docs, test hypotheses, and propose fixes.
+00:00:29,369 --> 00:00:33,650
+This recording runs on the offline copy of Meko, so you can repeat it.
 
 11
-00:00:33,451 --> 00:00:38,112
-Language is detected with lingua, and tickets in Spanish or French are translated.
+00:00:33,650 --> 00:00:35,791
+The live numbers come at the end.
 
 12
-00:00:38,814 --> 00:00:40,781
-A QA agent reviews each fix.
+00:00:36,493 --> 00:00:40,381
+First, the product documentation goes into a Meko knowledge base.
 
 13
-00:00:40,781 --> 00:00:43,404
-Only fixes grounded in the docs and the
+00:00:41,083 --> 00:00:42,890
+Tickets one to twenty arrive.
 
 14
-00:00:43,404 --> 00:00:45,699
-customer's symptoms are saved to shared memory.
+00:00:42,890 --> 00:00:45,420
+Intake detects each ticket's language with lingua.
 
 15
-00:00:45,699 --> 00:00:47,666
-The rest wait for a human.
+00:00:45,420 --> 00:00:50,480
+Triage searches Meko for verified fixes, the docs and past tickets, all at once.
 
 16
-00:00:48,369 --> 00:00:52,788
-Tickets twenty one to forty are mostly repeats, some in Spanish and French.
+00:00:50,480 --> 00:00:54,818
+Most problems are new, so a specialist tests possible causes against the
 
 17
-00:00:52,788 --> 00:00:57,547
-Now an agent finds the saved fix in Meko and reuses it, across languages.
+00:00:54,818 --> 00:00:58,793
+docs, and a human lead takes what the docs don't cover.
 
 18
-00:00:58,249 --> 00:00:59,810
-Here is a repeat ticket.
+00:00:59,498 --> 00:01:01,759
+Here is one the docs didn't cover.
 
 19
-00:00:59,810 --> 00:01:02,307
-The fix came straight from shared memory, so
+00:01:01,759 --> 00:01:05,314
+A customer can't add users because of a seat limit error.
 
 20
-00:01:02,307 --> 00:01:04,803
-it was faster and used far fewer tokens.
+00:01:05,314 --> 00:01:09,838
+The human lead found the cause: deactivated users still count until they are removed.
 
 21
-00:01:05,506 --> 00:01:10,347
-Live, repeat tickets were faster with Meko and used fifty four percent fewer tokens.
+00:01:10,539 --> 00:01:12,009
+Next, the review gate.
 
 22
-00:01:10,347 --> 00:01:13,460
-Seventy five percent of fixes were reused, all of
+00:01:12,009 --> 00:01:17,153
+A separate, read only QA agent checks each proposed fix against the docs itself.
 
 23
-00:01:13,460 --> 00:01:16,572
-them correct, and escalations went from three to zero.
+00:01:17,153 --> 00:01:20,092
+Only approved fixes are saved to shared memory.
+
+24
+00:01:20,092 --> 00:01:22,297
+Anything else waits for a human.
+
+25
+00:01:22,999 --> 00:01:27,388
+Tickets twenty one to forty are mostly repeats, many in Spanish and French.
+
+26
+00:01:27,388 --> 00:01:31,777
+Now triage finds verified fixes in memory, and tier one agents reuse them.
+
+27
+00:01:32,480 --> 00:01:33,679
+Here is the payoff.
+
+28
+00:01:33,679 --> 00:01:36,378
+A Spanish ticket with the same seat limit error.
+
+29
+00:01:36,378 --> 00:01:39,975
+Triage found the human lead's fix from the English ticket, and a
+
+30
+00:01:39,975 --> 00:01:43,572
+tier one agent answered in Spanish, with a third of the tokens.
+
+31
+00:01:44,275 --> 00:01:47,421
+Languages are detected from the text, not from a label.
+
+32
+00:01:47,421 --> 00:01:50,566
+lingua gets all forty tickets right, and a test hands
+
+33
+00:01:50,566 --> 00:01:53,397
+intake a wrong label to prove it isn't used.
+
+34
+00:01:53,397 --> 00:01:56,857
+In the live run, Claude translated the twelve Spanish and French
+
+35
+00:01:56,857 --> 00:02:00,317
+tickets for search, and wrote each reply in the customer's language.
+
+36
+00:02:01,020 --> 00:02:05,903
+Now the real run, on hosted Meko with every agent call made by Claude.
+
+37
+00:02:05,903 --> 00:02:07,995
+The QA agent approved sixteen fixes.
+
+38
+00:02:07,995 --> 00:02:12,180
+On repeat tickets, three quarters were solved by reusing a verified fix.
+
+39
+00:02:12,180 --> 00:02:16,366
+Tokens per ticket fell from about thirteen hundred and sixty to about
+
+40
+00:02:16,366 --> 00:02:20,202
+six hundred and thirty, and human escalations from three to zero.
+
+41
+00:02:20,904 --> 00:02:23,968
+Fixes were also more often right, ninety six percent
+
+42
+00:02:23,968 --> 00:02:26,692
+without memory against one hundred percent with it.
+
+43
+00:02:26,692 --> 00:02:30,437
+And repeat tickets were faster, five point eight seconds against six
+
+44
+00:02:30,437 --> 00:02:33,842
+point five, after we ran the independent lookups in parallel.
+
+45
+00:02:34,546 --> 00:02:37,383
+To be clear about the limits: the tickets are synthetic.
+
+46
+00:02:37,383 --> 00:02:39,653
+Time saved per ticket is small, and most
+
+47
+00:02:39,653 --> 00:02:41,639
+of the gain is tokens and escalations.
+
+48
+00:02:41,639 --> 00:02:45,044
+And the reviewer is also a model, so a check in code,
+
+49
+00:02:45,044 --> 00:02:48,166
+that the fix is grounded in the docs, is the backstop.
+
+50
+00:02:48,870 --> 00:02:49,634
+Déja Fix.
+
+51
+00:02:49,634 --> 00:02:53,453
+Solve it once, and every agent remembers, in every language.
+
+52
+00:02:53,453 --> 00:02:56,890
+The code, tests, and live logs are on GitHub.
