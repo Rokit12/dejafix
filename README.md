@@ -2,6 +2,8 @@
 
 **Theme 2 · Agentic support.** 40 tickets for a SaaS product (12 recurring issues × 3, in English, Spanish and French, plus 4 one-offs). Triage searches collective memory, the docs and past tickets **before** anyone works a ticket. Two tier-1 agents reuse verified fixes; a specialist works new problems from the docs; a human lead solves what the docs don't cover. Only reviewed fixes become memory: a QA agent approves the fixes it can ground in the docs by itself, and anything it can't goes to a human queue.
 
+**Key tools:** **lingua** (detects each ticket's language; Claude translates).
+
 ## Contents
 
 1. [Overview](#overview)
