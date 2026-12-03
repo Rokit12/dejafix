@@ -2,6 +2,23 @@
 
 **Theme 2 · Agentic support.** 40 tickets for a SaaS product (12 recurring issues × 3, in English, Spanish and French, plus 4 one-offs). Triage searches collective memory, the docs and past tickets **before** anyone works a ticket. Two tier-1 agents reuse verified fixes; a specialist works new problems from the docs; a human lead solves what the docs don't cover. Only reviewed fixes become memory: a QA agent approves the fixes it can ground in the docs by itself, and anything it can't goes to a human queue.
 
+## Contents
+
+1. [Overview](#overview)
+2. [Results](#results-offline-local-meko-stand-in-no-model-key)
+3. [Live with Claude on hosted Meko](#live-with-claude-on-hosted-meko)
+4. [Demo video](#demo-video)
+5. [Run](#run)
+6. [Setup](#setup)
+7. [Language detection and translation](#language-detection-and-translation)
+8. [How it's built](#how-its-built)
+9. [Models](#models)
+10. [What running on hosted Meko taught us](#what-running-on-hosted-meko-taught-us)
+11. [Meko plan limits](#meko-plan-limits)
+12. [Notes](#notes)
+
+## Overview
+
 ![Déjà Fix](docs/screenshots/dejafix.png)
 
 | Brief | Implementation |
@@ -42,39 +59,6 @@ QA review: 16 fixes approved by the QA agent, 0 of them wrong by the answer key,
 
 Past ticket threads are stored as Meko conversations and searched on every new ticket: 32 of 40 tickets found similar past threads live. This needed a fix, because hosted `context_search` only searches the current conversation; the triage agent now lists and reads the datapack's earlier ticket threads. That run also counted threads left by earlier runs, which reset now deletes. The QA agent approved 16 fixes; none were wrong and none needed a human. 18 tickets were solved with a fix another agent had learned. **Measured time, stated plainly:** with Meko, a repeat ticket takes 3.6 s against 9.4 s first-time. But the no-memory baseline makes no Meko calls, so it takes 1.8 s; on raw machine time, Meko's network round-trips cost more than they save at this scale. The gains are tokens, correctness and human escalations, and the escalations are where the real time goes (a human specialist's diagnosis, not counted in measured seconds).
 
-## Run
-```bash
-uvicorn dejafix.server:app --port 8002     # or: python -m dejafix.headless --baseline
-```
-
-## Demo video
-[docs/demo/dejafix.mp4](docs/demo/dejafix.mp4): narrated, captioned walk-through of every step (captions also in [dejafix.srt](docs/demo/dejafix.srt)). It is recorded from the dashboard on the local Meko stand-in, so anyone can regenerate it, and ends on the numbers from the live run on hosted Meko with Claude.
-```bash
-python scripts/demo_video.py          # add --live to record against hosted Meko and the model
-```
-Narration is in `docs/demo/narration.json`. The voice is Piper (`pip install piper-tts`, set `PIPER_VOICE` to an .onnx voice), or espeak-ng if Piper is not installed. Needs ffmpeg and playwright's Chromium.
-
-Shot list for a longer hand-recorded version:
-Load docs → tickets 1–20 (open a "from docs" ticket: diagnostics, proposal pending) → QA review (open a ticket: "QA review: approve · section: …"; one memory card appears per fix) → tickets 21–40 (open a Spanish repeat: triage finds the fix learned by the specialist, tier-1 applies it without a diagnosis) → scoreboard and baseline → replay a ticket from its Meko trace.
-
-
-## Setup
-
-```bash
-pip install -r requirements.txt
-python -m pytest -q                              # no keys needed
-uvicorn dejafix.server:app --port 8002         # dashboard at http://localhost:8002
-python -m dejafix.headless                        # or headless, printing the metrics
-```
-
-Open the dashboard, press the numbered steps left to right, then click any item. The timeline shows every agent step (retrievals, memory writes, access denials, tool calls) with timing and tokens. **Replay from Meko trace** re-runs the decision from the trace stored in Meko, and **Raw Meko trace** shows `conversation_get`.
-
-**Connect real Meko.** `cp .env.example .env` and set `MEKO_API_KEY` (from your Meko account → API keys). The app then uses hosted Meko and creates its datapacks on first use. `ANTHROPIC_API_KEY` is optional: with it, agents that write text use Claude and real token usage is recorded. `DATABASE_URL` (YugabyteDB/Postgres, see `docker-compose.yml`) is optional for the app's own tables; SQLite otherwise. On a Free-tier account that can't create more datapacks, map them onto an existing one: `MEKO_DATAPACK_MAP="*=meko_default_datapack"`.
-
-## Language detection and translation
-
-Tickets don't arrive labelled with their language, so intake detects it from the text with [lingua](https://github.com/pemistahl/lingua-py) (restricted to English, Spanish, French, German, Portuguese and Italian): **40/40 tickets correct**. The synthetic data's language label is now only a fallback when lingua isn't installed, and a test gives intake a deliberately wrong label to prove it isn't used. For a non-English ticket, intake builds an English version for retrieval against the English docs. With a model key that's a model translation ("Error 429 in the API: Our script receives HTTP 429 Too Many Requests when loading records"); without one, a small Spanish/French glossary (which gave just "records" for that ticket). Replies still go out in the customer's language.
-
 ## Live with Claude on hosted Meko
 
 Nov 29, 2026: hosted Meko (Standard tier) plus `claude-sonnet-5-5`, every model call real (0 fallbacks), [log](docs/live/dejafix-live-claude-2026-11-29.log).
@@ -93,11 +77,37 @@ The model wrote every reply and tested each candidate cause, and the QA agent (a
 
 **Dec 1 rerun with lingua and parallel lookups** ([log](docs/live/dejafix-live-claude-2026-12-01.log)): repeat tickets now take **5.8 s with Meko against 6.5 s without**, so Meko is faster in real seconds on hosted Meko (it was slower before the two independent lookups ran in parallel). Tokens −54% (626 vs 1,358), 75% reuse, 100% correct, escalations 3 → 0. lingua identified the language of all 40 tickets, and the model translated the 12 Spanish and French ones for retrieval.
 
-## Models
+## Demo video
+[docs/demo/dejafix.mp4](docs/demo/dejafix.mp4): narrated, captioned walk-through of every step (captions also in [dejafix.srt](docs/demo/dejafix.srt)). It is recorded from the dashboard on the local Meko stand-in, so anyone can regenerate it, and ends on the numbers from the live run on hosted Meko with Claude.
+```bash
+python scripts/demo_video.py          # add --live to record against hosted Meko and the model
+```
+Narration is in `docs/demo/narration.json`. The voice is Piper (`pip install piper-tts`, set `PIPER_VOICE` to an .onnx voice), or espeak-ng if Piper is not installed. Needs ffmpeg and playwright's Chromium.
 
-With `ANTHROPIC_API_KEY` set, agents call Claude (`claude-sonnet-5-5` by default; set `LLM_MODEL` to change it). Here the model writes customer replies (in the customer's language), tests candidate causes from the docs one by one (yes/no), and reviews each proposed fix as the QA agent. What stays deterministic, so results are auditable and replayable: which fixes are retrieved and scored, routing, and the fail-safe that a fix is only saved if it is grounded in the docs *and* the reviewer approves.
+Shot list for a longer hand-recorded version:
+Load docs → tickets 1–20 (open a "from docs" ticket: diagnostics, proposal pending) → QA review (open a ticket: "QA review: approve · section: …"; one memory card appears per fix) → tickets 21–40 (open a Spanish repeat: triage finds the fix learned by the specialist, tier-1 applies it without a diagnosis) → scoreboard and baseline → replay a ticket from its Meko trace.
 
-Without a key, each model call is replaced by deterministic text built from the same retrieved context, and tokens are estimated from the exact prompt. Every run with a key ends with a line like `llm: claude-sonnet-5-5 · 96 model calls · 0 fallbacks`. Any call that failed is counted as a fallback and its error is shown, never hidden. Extended thinking is off for these short, structured turns (`LLM_THINKING=1` turns it on).
+## Run
+```bash
+uvicorn dejafix.server:app --port 8002     # or: python -m dejafix.headless --baseline
+```
+
+## Setup
+
+```bash
+pip install -r requirements.txt
+python -m pytest -q                              # no keys needed
+uvicorn dejafix.server:app --port 8002         # dashboard at http://localhost:8002
+python -m dejafix.headless                        # or headless, printing the metrics
+```
+
+Open the dashboard, press the numbered steps left to right, then click any item. The timeline shows every agent step (retrievals, memory writes, access denials, tool calls) with timing and tokens. **Replay from Meko trace** re-runs the decision from the trace stored in Meko, and **Raw Meko trace** shows `conversation_get`.
+
+**Connect real Meko.** `cp .env.example .env` and set `MEKO_API_KEY` (from your Meko account → API keys). The app then uses hosted Meko and creates its datapacks on first use. `ANTHROPIC_API_KEY` is optional: with it, agents that write text use Claude and real token usage is recorded. `DATABASE_URL` (YugabyteDB/Postgres, see `docker-compose.yml`) is optional for the app's own tables; SQLite otherwise. On a Free-tier account that can't create more datapacks, map them onto an existing one: `MEKO_DATAPACK_MAP="*=meko_default_datapack"`.
+
+## Language detection and translation
+
+Tickets don't arrive labelled with their language, so intake detects it from the text with [lingua](https://github.com/pemistahl/lingua-py) (restricted to English, Spanish, French, German, Portuguese and Italian): **40/40 tickets correct**. The synthetic data's language label is now only a fallback when lingua isn't installed, and a test gives intake a deliberately wrong label to prove it isn't used. For a non-English ticket, intake builds an English version for retrieval against the English docs. With a model key that's a model translation ("Error 429 in the API: Our script receives HTTP 429 Too Many Requests when loading records"); without one, a small Spanish/French glossary (which gave just "records" for that ticket). Replies still go out in the customer's language.
 
 ## How it's built
 
@@ -111,6 +121,12 @@ scripts/       screenshots.py: runs the dashboard and captures docs/screenshots/
 ```
 
 Offline runs use `mekokit`'s local stand-in, which implements Meko's tool names and the response shapes verified on hosted Meko. Live runs use the same code against `https://mcp.mekodata.ai/mcp` (logs in [docs/live](docs/live)).
+
+## Models
+
+With `ANTHROPIC_API_KEY` set, agents call Claude (`claude-sonnet-5-5` by default; set `LLM_MODEL` to change it). Here the model writes customer replies (in the customer's language), tests candidate causes from the docs one by one (yes/no), and reviews each proposed fix as the QA agent. What stays deterministic, so results are auditable and replayable: which fixes are retrieved and scored, routing, and the fail-safe that a fix is only saved if it is grounded in the docs *and* the reviewer approves.
+
+Without a key, each model call is replaced by deterministic text built from the same retrieved context, and tokens are estimated from the exact prompt. Every run with a key ends with a line like `llm: claude-sonnet-5-5 · 96 model calls · 0 fallbacks`. Any call that failed is counted as a fallback and its error is shown, never hidden. Extended thinking is off for these short, structured turns (`LLM_THINKING=1` turns it on).
 
 ## What running on hosted Meko taught us
 
