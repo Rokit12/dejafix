@@ -1,0 +1,457 @@
+{
+ "rolled_back": {},
+ "app": "dejafix",
+ "meko": "cloud",
+ "model": "claude-sonnet-5-5",
+ "date": "2026-12-04",
+ "probes_before": {
+  "summary": {
+   "keywords": {
+    "n": 8,
+    "hit@1": 0.625,
+    "hit@3": 1.0,
+    "mrr": 0.812
+   },
+   "question": {
+    "n": 8,
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr": 1.0
+   }
+  },
+  "probes": {
+   "keywords": [
+    {
+     "q": "Webhooks failing with 410 HTTP 410 integrations",
+     "dp": "dejafix-knowledge",
+     "rank": 1,
+     "top": "VERIFIED FIX [integrations] \u2014 Symptoms: Webhooks failing with 410. All our webhook deliveries fail with HTTP 410 Gone an"
+    },
+    {
+     "q": "Salesforce sync stopped ERR_SYNC_409 integrations",
+     "dp": "dejafix-knowledge",
+     "rank": 2,
+     "top": "VERIFIED FIX [integrations] \u2014 Symptoms: Webhooks failing with 410. All our webhook deliveries fail with HTTP 410 Gone an"
+    },
+    {
+     "q": "API 429 during import job HTTP 429 api",
+     "dp": "dejafix-knowledge",
+     "rank": 2,
+     "top": "VERIFIED FIX [integrations] \u2014 Symptoms: Webhooks failing with 410. All our webhook deliveries fail with HTTP 410 Gone an"
+    },
+    {
+     "q": "Slack step fails channel_not_found integrations",
+     "dp": "dejafix-knowledge",
+     "rank": 2,
+     "top": "VERIFIED FIX [integrations] \u2014 Symptoms: Webhooks failing with 410. All our webhook deliveries fail with HTTP 410 Gone an"
+    },
+    {
+     "q": "SSO keeps looping back to login sign-in",
+     "dp": "dejafix-knowledge",
+     "rank": 1,
+     "top": "VERIFIED FIX [sign-in] \u2014 Symptoms: SSO keeps looping back to login. Since this morning nobody can log in through Okta. A"
+    },
+    {
+     "q": "CSV import stuck at 99% data",
+     "dp": "dejafix-knowledge",
+     "rank": 1,
+     "top": "VERIFIED FIX [data] \u2014 Symptoms: CSV import stuck at 99%. Uploading a CSV of 3,000 contacts, it gets to 99% and just sits"
+    },
+    {
+     "q": "emails flagged as spam email",
+     "dp": "dejafix-knowledge",
+     "rank": 1,
+     "top": "VERIFIED FIX [email] \u2014 Symptoms: Workflow emails go to spam. Emails our workflows send from @acme-mail.com land in Gmail"
+    },
+    {
+     "q": "Can't add user ERR_SEAT_LIMIT billing",
+     "dp": "dejafix-knowledge",
+     "rank": 1,
+     "top": "VERIFIED FIX [billing] \u2014 Symptoms: Can't add user: ERR_SEAT_LIMIT. Adding a new user fails with ERR_SEAT_LIMIT but we de"
+    }
+   ],
+   "question": [
+    {
+     "q": "Our webhook got disabled because every delivery returns 410 Gone. How do we fix it?",
+     "dp": "dejafix-knowledge",
+     "rank": 1,
+     "top": "VERIFIED FIX [integrations] \u2014 Symptoms: Webhooks failing with 410. All our webhook deliveries fail with HTTP 410 Gone an"
+    },
+    {
+     "q": "Records stopped syncing to Salesforce with ERR_SYNC_409. What should we change?",
+     "dp": "dejafix-knowledge",
+     "rank": 1,
+     "top": "VERIFIED FIX [integrations] \u2014 Symptoms: Salesforce sync stopped. Records stopped syncing to Salesforce. The sync log sho"
+    },
+    {
+     "q": "Our bulk import job hits HTTP 429 Too Many Requests. What's the limit and fix?",
+     "dp": "dejafix-knowledge",
+     "rank": 1,
+     "top": "VERIFIED FIX [api] \u2014 Symptoms: API 429 during import job. Our nightly job calling your API fails with HTTP 429 Too Many "
+    },
+    {
+     "q": "Posting to a private Slack channel fails with channel_not_found. Why?",
+     "dp": "dejafix-knowledge",
+     "rank": 1,
+     "top": "VERIFIED FIX [integrations] \u2014 Symptoms: Slack step fails channel_not_found. The 'post to Slack' action fails with channe"
+    },
+    {
+     "q": "Users are stuck in an Okta SSO login loop. What's wrong?",
+     "dp": "dejafix-knowledge",
+     "rank": 1,
+     "top": "VERIFIED FIX [sign-in] \u2014 Symptoms: SSO keeps looping back to login. Since this morning nobody can log in through Okta. A"
+    },
+    {
+     "q": "Our CSV import of contacts freezes at 99%. How do we get past it?",
+     "dp": "dejafix-knowledge",
+     "rank": 1,
+     "top": "VERIFIED FIX [data] \u2014 Symptoms: CSV import stuck at 99%. Uploading a CSV of 3,000 contacts, it gets to 99% and just sits"
+    },
+    {
+     "q": "Emails our workflows send from our domain land in spam. How do we stop that?",
+     "dp": "dejafix-knowledge",
+     "rank": 1,
+     "top": "VERIFIED FIX [email] \u2014 Symptoms: Workflow emails go to spam. Emails our workflows send from @acme-mail.com land in Gmail"
+    },
+    {
+     "q": "We can't add a user because of ERR_SEAT_LIMIT after deactivating people. Why?",
+     "dp": "dejafix-knowledge",
+     "rank": 1,
+     "top": "VERIFIED FIX [billing] \u2014 Symptoms: Can't add user: ERR_SEAT_LIMIT. Adding a new user fails with ERR_SEAT_LIMIT but we de"
+    }
+   ]
+  }
+ },
+ "probes_after": {
+  "summary": {
+   "keywords": {
+    "n": 8,
+    "hit@1": 0.625,
+    "hit@3": 1.0,
+    "mrr": 0.812
+   },
+   "question": {
+    "n": 8,
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr": 1.0
+   }
+  },
+  "probes": {
+   "keywords": [
+    {
+     "q": "Webhooks failing with 410 HTTP 410 integrations",
+     "dp": "dejafix-knowledge",
+     "rank": 1,
+     "top": "VERIFIED FIX [integrations] \u2014 Symptoms: Webhooks failing with 410. All our webhook deliveries fail with HTTP 410 Gone an"
+    },
+    {
+     "q": "Salesforce sync stopped ERR_SYNC_409 integrations",
+     "dp": "dejafix-knowledge",
+     "rank": 2,
+     "top": "VERIFIED FIX [integrations] \u2014 Symptoms: Webhooks failing with 410. All our webhook deliveries fail with HTTP 410 Gone an"
+    },
+    {
+     "q": "API 429 during import job HTTP 429 api",
+     "dp": "dejafix-knowledge",
+     "rank": 2,
+     "top": "VERIFIED FIX [integrations] \u2014 Symptoms: Webhooks failing with 410. All our webhook deliveries fail with HTTP 410 Gone an"
+    },
+    {
+     "q": "Slack step fails channel_not_found integrations",
+     "dp": "dejafix-knowledge",
+     "rank": 2,
+     "top": "VERIFIED FIX [integrations] \u2014 Symptoms: Webhooks failing with 410. All our webhook deliveries fail with HTTP 410 Gone an"
+    },
+    {
+     "q": "SSO keeps looping back to login sign-in",
+     "dp": "dejafix-knowledge",
+     "rank": 1,
+     "top": "VERIFIED FIX [sign-in] \u2014 Symptoms: SSO keeps looping back to login. Since this morning nobody can log in through Okta. A"
+    },
+    {
+     "q": "CSV import stuck at 99% data",
+     "dp": "dejafix-knowledge",
+     "rank": 1,
+     "top": "VERIFIED FIX [data] \u2014 Symptoms: CSV import stuck at 99%. Uploading a CSV of 3,000 contacts, it gets to 99% and just sits"
+    },
+    {
+     "q": "emails flagged as spam email",
+     "dp": "dejafix-knowledge",
+     "rank": 1,
+     "top": "VERIFIED FIX [email] \u2014 Symptoms: Workflow emails go to spam. Emails our workflows send from @acme-mail.com land in Gmail"
+    },
+    {
+     "q": "Can't add user ERR_SEAT_LIMIT billing",
+     "dp": "dejafix-knowledge",
+     "rank": 1,
+     "top": "VERIFIED FIX [billing] \u2014 Symptoms: Can't add user: ERR_SEAT_LIMIT. Adding a new user fails with ERR_SEAT_LIMIT but we de"
+    }
+   ],
+   "question": [
+    {
+     "q": "Our webhook got disabled because every delivery returns 410 Gone. How do we fix it?",
+     "dp": "dejafix-knowledge",
+     "rank": 1,
+     "top": "CONTEXT NOTE \u2014 Q: Why are my webhook deliveries failing with HTTP 410 and the webhook was automatically disabled, and ho"
+    },
+    {
+     "q": "Records stopped syncing to Salesforce with ERR_SYNC_409. What should we change?",
+     "dp": "dejafix-knowledge",
+     "rank": 1,
+     "top": "VERIFIED FIX [integrations] \u2014 Symptoms: Salesforce sync stopped. Records stopped syncing to Salesforce. The sync log sho"
+    },
+    {
+     "q": "Our bulk import job hits HTTP 429 Too Many Requests. What's the limit and fix?",
+     "dp": "dejafix-knowledge",
+     "rank": 1,
+     "top": "VERIFIED FIX [api] \u2014 Symptoms: API 429 during import job. Our nightly job calling your API fails with HTTP 429 Too Many "
+    },
+    {
+     "q": "Posting to a private Slack channel fails with channel_not_found. Why?",
+     "dp": "dejafix-knowledge",
+     "rank": 1,
+     "top": "CONTEXT NOTE \u2014 Q: How do I fix the Slack channel_not_found error when a workflow tries to post to a private Slack channe"
+    },
+    {
+     "q": "Users are stuck in an Okta SSO login loop. What's wrong?",
+     "dp": "dejafix-knowledge",
+     "rank": 1,
+     "top": "VERIFIED FIX [sign-in] \u2014 Symptoms: SSO keeps looping back to login. Since this morning nobody can log in through Okta. A"
+    },
+    {
+     "q": "Our CSV import of contacts freezes at 99%. How do we get past it?",
+     "dp": "dejafix-knowledge",
+     "rank": 1,
+     "top": "VERIFIED FIX [data] \u2014 Symptoms: CSV import stuck at 99%. Uploading a CSV of 3,000 contacts, it gets to 99% and just sits"
+    },
+    {
+     "q": "Emails our workflows send from our domain land in spam. How do we stop that?",
+     "dp": "dejafix-knowledge",
+     "rank": 1,
+     "top": "CONTEXT NOTE \u2014 Q: Why are automated workflow emails sent from our custom domain landing in recipients' spam folders, and"
+    },
+    {
+     "q": "We can't add a user because of ERR_SEAT_LIMIT after deactivating people. Why?",
+     "dp": "dejafix-knowledge",
+     "rank": 1,
+     "top": "CONTEXT NOTE \u2014 Q: Why do we get ERR_SEAT_LIMIT when adding a new user even though we deactivated accounts, and how do we"
+    }
+   ]
+  }
+ },
+ "loops": [
+  {
+   "datapack": "dejafix-knowledge",
+   "fixes": [
+    {
+     "query": "emails flagged as spam Customers report our automated emails from our custom domain end up in spam.  email",
+     "question": "Why are automated workflow emails sent from our custom domain landing in recipients' spam folders, and how do we fix it?",
+     "before": "mid",
+     "after": "mid",
+     "before_score": 0.5254,
+     "after_score": 0.625,
+     "fixed": false,
+     "verify": {
+      "test_prompt_id": "a2e8d9a7-c7d9-4133-ae5d-60a797da977a"
+     }
+    },
+    {
+     "query": "Safari shows empty charts Our team on Macs sees blank dashboard widgets in Safari; same dashboards work in Chrome.  dashboards",
+     "question": "Why do dashboard widgets appear blank in Safari on Macs while the same dashboards work in Chrome, and how do I fix it?",
+     "before": "mid",
+     "after": "high",
+     "before_score": 0.7102,
+     "after_score": 0.7855,
+     "fixed": true,
+     "verify": {
+      "test_prompt_id": "39a4d070-5c3d-49fd-95bb-8b7e47508a11"
+     }
+    },
+    {
+     "query": "Webhook deshabilitado Las entregas del webhook fallan con HTTP 410 y se deshabilit\u00f3 autom\u00e1ticamente. Webhook disabled. Webhook deliveries are failing with HTTP 410 and it was automatically disabled. HTTP 410 integrations",
+     "question": "Why are my webhook deliveries failing with HTTP 410 and the webhook was automatically disabled, and how do I fix it?",
+     "before": "mid",
+     "after": "high",
+     "before_score": 0.7296,
+     "after_score": 0.7669,
+     "fixed": true,
+     "verify": {
+      "test_prompt_id": "062dae84-10d3-4807-8b25-97c692518834"
+     }
+    },
+    {
+     "query": "Error ERR_SEAT_LIMIT No podemos a\u00f1adir usuarios: ERR_SEAT_LIMIT, aunque desactivamos cuentas. Error ERR_SEAT_LIMIT: We can't add users: ERR_SEAT_LIMIT, even though we deactivated accounts. ERR_SEAT_LIMIT billing",
+     "question": "Why do we get ERR_SEAT_LIMIT when adding a new user even though we deactivated accounts, and how do we fix it?",
+     "before": "mid",
+     "after": "high",
+     "before_score": 0.7493,
+     "after_score": 0.7543,
+     "fixed": true,
+     "verify": {
+      "test_prompt_id": "5682cfa1-5941-4bbc-a93d-48ebc5913eb4"
+     }
+    },
+    {
+     "query": "Codes 2FA refus\u00e9s Les codes de mon application d'authentification \u00e0 deux facteurs sont toujours invalides (two-factor code invalid). 2FA codes rejected: The codes from my two-factor authentication app are always invalid (two-factor code invalid). sign-in",
+     "question": "Why are my authenticator app's two-factor codes always rejected as invalid when I sign in, and how do I fix it?",
+     "before": "mid",
+     "after": "mid",
+     "before_score": 0.7239,
+     "after_score": 0.7237,
+     "fixed": false,
+     "verify": {
+      "test_prompt_id": "30a49187-30aa-4af2-b683-a96560567570"
+     }
+    },
+    {
+     "query": "Slack post error Workflow can't post to our #deals-private channel, Slack returns channel_not_found.  channel_not_found integrations billing",
+     "question": "How do I fix the Slack channel_not_found error when a workflow tries to post to a private Slack channel that exists?",
+     "before": "mid",
+     "after": "mid",
+     "before_score": 0.6801,
+     "after_score": 0.7063,
+     "fixed": false,
+     "verify": {
+      "test_prompt_id": "1f736bc8-efc4-4c69-97b8-06af60792601"
+     }
+    },
+    {
+     "query": "Cancel subscription We'd like to cancel at the end of the current term.  billing",
+     "before": "low",
+     "after": "low",
+     "fixed": false,
+     "why": "no result answers it"
+    },
+    {
+     "query": "Correos en spam Los correos de los flujos enviados desde nuestro dominio llegan a spam. Emails in spam\n\nThe emails from the flows sent from our domain are landing in spam. email",
+     "question": "Why are emails sent from our custom domain by workflows landing in recipients' spam folders, and how do we fix it?",
+     "before": "mid",
+     "after": "mid",
+     "before_score": 0.5078,
+     "after_score": 0.5615,
+     "fixed": false,
+     "verify": {
+      "test_prompt_id": "a0eb5019-cdaf-49cf-9945-02b4d4bc946b"
+     }
+    }
+   ],
+   "tried": 8,
+   "noted": 7,
+   "score_up": 5,
+   "mean_lift": 0.042,
+   "band_up": 3,
+   "fixed": 3
+  },
+  {
+   "datapack": "dejafix-tickets",
+   "fixes": [
+    {
+     "query": "emails flagged as spam Customers report our automated emails from our custom domain end up in spam.  email",
+     "before": "low",
+     "after": "low",
+     "fixed": false,
+     "why": "no result answers it"
+    },
+    {
+     "query": "Webhook deshabilitado Las entregas del webhook fallan con HTTP 410 y se deshabilit\u00f3 autom\u00e1ticamente. disabled deliveries disabled HTTP 410 integrations",
+     "question": "\u00bfC\u00f3mo se vuelve a habilitar un webhook que se deshabilit\u00f3 autom\u00e1ticamente por entregas fallidas con HTTP 410 despu\u00e9s de migrar el endpoint a un nuevo host?",
+     "before": "mid",
+     "after": "high",
+     "before_score": 0.7188,
+     "after_score": 0.9379,
+     "fixed": true,
+     "verify": {
+      "test_prompt_id": "9d178420-2cb7-4eae-a3cc-d3e924a84b9a"
+     }
+    },
+    {
+     "query": "Cancel subscription We'd like to cancel at the end of the current term.  billing",
+     "before": "low",
+     "after": "low",
+     "fixed": false,
+     "why": "no result answers it"
+    },
+    {
+     "query": "Correos en spam Los correos de los flujos enviados desde nuestro dominio llegan a spam. emails spam domain email",
+     "before": "low",
+     "after": "low",
+     "fixed": false,
+     "why": "no result answers it"
+    },
+    {
+     "query": "Num\u00e9ro de TVA absent Notre num\u00e9ro de TVA (VAT) n'appara\u00eet pas sur la facture PDF. invoice vat billing",
+     "question": "Why is our VAT number missing from the invoice PDF, and how do we get it to appear (e.g., via Billing > Tax settings)?",
+     "before": "mid",
+     "after": "high",
+     "before_score": 0.7491,
+     "after_score": 0.9315,
+     "fixed": true,
+     "verify": {
+      "test_prompt_id": "5eb0a58f-a685-4639-87ce-383ee49f5cf0"
+     }
+    },
+    {
+     "query": "Bucle de inicio de sesi\u00f3n con SSO Al iniciar sesi\u00f3n con SSO volvemos a la p\u00e1gina de login una y otra vez. El depurador muestra ERR_SAML_CLOCK_SKEW. login sign in loop ERR_SAML_CLOCK_SKEW sign-in",
+     "before": "low",
+     "after": "low",
+     "fixed": false,
+     "why": "no result answers it"
+    },
+    {
+     "query": "Tableaux vides sous Safari Les widgets des tableaux de bord int\u00e9gr\u00e9s sont vides dans Safari (Chrome OK). dashboards blank empty dashboards",
+     "question": "Pourquoi les widgets des tableaux de bord int\u00e9gr\u00e9s s'affichent-ils vides dans Safari alors qu'ils fonctionnent dans Chrome, et comment corriger cela ?",
+     "before": "mid",
+     "after": "high",
+     "before_score": 0.736,
+     "after_score": 0.8975,
+     "fixed": true,
+     "verify": {
+      "test_prompt_id": "7ab2a5a1-7c0f-46f6-9596-b0bade1e006d"
+     }
+    },
+    {
+     "query": "Programaci\u00f3n con una hora de retraso Desde el cambio de horario, el flujo programado se ejecuta una hora tarde (daylight saving). schedule scheduled scheduled hour late daylight saving clocks changed scheduling",
+     "before": "low",
+     "after": "low",
+     "fixed": false,
+     "why": "no result answers it"
+    }
+   ],
+   "tried": 8,
+   "noted": 3,
+   "score_up": 3,
+   "mean_lift": 0.188,
+   "band_up": 3,
+   "fixed": 3
+  }
+ ],
+ "quality_before": {
+  "dejafix-knowledge": {
+   "pct": 3,
+   "potential_pct": 100,
+   "searches": 168,
+   "high": 5
+  },
+  "dejafix-tickets": {
+   "pct": 38,
+   "potential_pct": 100,
+   "searches": 40,
+   "high": 15
+  }
+ },
+ "quality_after": {
+  "dejafix-knowledge": {
+   "pct": 8,
+   "potential_pct": 100,
+   "searches": 196,
+   "high": 16
+  },
+  "dejafix-tickets": {
+   "pct": 38,
+   "potential_pct": 100,
+   "searches": 40,
+   "high": 15
+  }
+ }
+}

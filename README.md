@@ -7,17 +7,19 @@
 ## Contents
 
 1. [Overview](#overview)
-2. [Results](#results-offline-local-meko-stand-in-no-model-key)
-3. [Live with Claude on hosted Meko](#live-with-claude-on-hosted-meko)
-4. [Demo video](#demo-video)
-5. [Run](#run)
-6. [Setup](#setup)
-7. [Language detection and translation](#language-detection-and-translation)
-8. [How it's built](#how-its-built)
-9. [Models](#models)
-10. [What running on hosted Meko taught us](#what-running-on-hosted-meko-taught-us)
-11. [Meko plan limits](#meko-plan-limits)
-12. [Notes](#notes)
+2. [Architecture](#architecture)
+3. [Results](#results-offline-local-meko-stand-in-no-model-key)
+4. [Retrieval quality and Meko self-learning](#retrieval-quality-and-meko-self-learning)
+5. [Live with Claude on hosted Meko](#live-with-claude-on-hosted-meko)
+6. [Demo video](#demo-video)
+7. [Run](#run)
+8. [Setup](#setup)
+9. [Language detection and translation](#language-detection-and-translation)
+10. [How it's built](#how-its-built)
+11. [Models](#models)
+12. [What running on hosted Meko taught us](#what-running-on-hosted-meko-taught-us)
+13. [Meko plan limits](#meko-plan-limits)
+14. [Notes](#notes)
 
 ## Overview
 
@@ -30,6 +32,26 @@
 | Learn from people | problems the docs don't cover escalate to a human; the human's fix flows into memory |
 | Prove it | first-time vs repeat: measured handle time, tokens, steps, correctness, escalations; same tickets with memory disabled |
 | Encouraged: human-in-the-loop | specialist proposals wait for review. The QA agent (`dejafix:qa`, read-only) re-retrieves the docs itself and approves a fix only if it appears in a doc section that describes this ticket (shared error code or 2+ symptom words). Otherwise the ticket shows "needs human review" with approve/reject buttons. The answer key is used only to score the results |
+
+## Architecture
+
+```mermaid
+flowchart LR
+  T[Ticket, any language] --> IN[Intake<br/>lingua + Claude translation]
+  IN --> TRI[Triage]
+  TRI -->|context_search| K[(dejafix-knowledge<br/>docs KB + verified fixes)]
+  TRI -->|recall past threads| TK[(dejafix-tickets<br/>conversations)]
+  TRI -->|known fix| T1[Tier-1 agents]
+  TRI -->|new problem| SP[Specialist<br/>tests causes from docs]
+  TRI -->|not in docs| HL[Human lead]
+  T1 & SP & HL --> QA[QA agent<br/>read-only, docs-grounded]
+  QA -->|approved| K
+  QA -->|unsupported| HQ[Human queue]
+  T1 & SP & HL --> R[Reply in customer's language]
+  SL[Meko self-learning] -.->|weak searches → context notes| K
+```
+
+Solid arrows are what agents read and write in Meko; dotted ones are traces and the self-learning loop.
 
 ## Results (offline, local Meko stand-in, no model key)
 
@@ -60,6 +82,34 @@ QA review: 16 fixes approved by the QA agent, 0 of them wrong by the answer key,
 | Effort model (agent-min) | 70.6 | 15.8 |
 
 Past ticket threads are stored as Meko conversations and searched on every new ticket: 32 of 40 tickets found similar past threads live. This needed a fix, because hosted `context_search` only searches the current conversation; the triage agent now lists and reads the datapack's earlier ticket threads. That run also counted threads left by earlier runs, which reset now deletes. The QA agent approved 16 fixes; none were wrong and none needed a human. 18 tickets were solved with a fix another agent had learned. **Measured time, stated plainly:** with Meko, a repeat ticket takes 3.6 s against 9.4 s first-time. But the no-memory baseline makes no Meko calls, so it takes 1.8 s; on raw machine time, Meko's network round-trips cost more than they save at this scale. The gains are tokens, correctness and human escalations, and the escalations are where the real time goes (a human specialist's diagnosis, not counted in measured seconds).
+
+## Retrieval quality and Meko self-learning
+
+Every repo ships `mekokit/learning.py`, which uses Meko's self-learning tools on the hosted service. It runs in five steps:
+
+1. `selflearning_query_log` lists the agents' searches that Meko rated low or mid.
+2. For each one, Claude checks whether any stored memory or knowledge document answers it.
+3. If one does, the loop adds a `CONTEXT NOTE` memory that pairs the question with that answer word for word.
+4. `selflearning_verify` asks Meko to replay the original search and say whether its score went up.
+5. Eight held-out probes (`dejafix/probes.py`) score retrieval before and after, with hit@1, hit@3 and MRR. If those probes get worse, the loop deletes its own notes.
+
+Run on hosted Meko, 2026-12-04 ([json](docs/live/selflearning-cloud-2026-12-04.json)):
+
+| Probes (held out) | hit@1 | hit@3 | MRR |
+|---|---:|---:|---:|
+| Before · as agents ask today | 62% | 100% | 0.81 |
+| Before · as a plain question | 100% | 100% | 1.00 |
+| After loop · as agents ask today | 62% | 100% | 0.81 |
+| After loop · as a plain question | 100% | 100% | 1.00 |
+
+| Datapack (Meko's replay of real agent searches) | Weak searches | Note added | Score up | Mean score gain | Band up | Reached high |
+|---|---:|---:|---:|---:|---:|---:|
+| dejafix-knowledge | 8 | 7 | 5 | +0.04 | 3 | 3 |
+| dejafix-tickets | 8 | 3 | 3 | +0.19 | 3 | 3 |
+
+Retrieval was already strong, and the held-out probes did not change. In Meko's own replay, 6 of 16 weak searches moved up a band and reached high.
+
+Run it yourself: `MEKO_MODE=cloud python -m mekokit.learning dejafix`. Use `--seed` for the local stand-in.
 
 ## Live with Claude on hosted Meko
 
