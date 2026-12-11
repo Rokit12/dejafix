@@ -4,6 +4,8 @@
 
 **Key tools:** **lingua** (detects each ticket's language; Claude translates).
 
+**Live demo:** [rokit12.github.io/dejafix/](https://rokit12.github.io/dejafix/). It's a recorded run on hosted Meko with Claude: click the numbered steps to replay what the agents did, and open any item to see its Meko decision trace. To run it live, follow [Setup](#setup).
+
 ## Contents
 
 1. [Overview](#overview)
@@ -139,6 +141,12 @@ Needs ffmpeg, playwright's Chromium, and Piper (`pip install piper-tts`, set `PI
 ## Run
 ```bash
 uvicorn dejafix.server:app --port 8002     # or: python -m dejafix.headless --baseline
+```
+
+To record a run as a static demo page (this is how the live demo was made):
+
+```bash
+MEKO_MODE=cloud python -m mekokit.snapshot dejafix load_docs first_half review second_half --sleep-before second_half --out demo-site
 ```
 
 ## Setup

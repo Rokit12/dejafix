@@ -3,6 +3,7 @@
 **Theme:** Theme 2 · Agentic support
 **One line:** If one support agent fixed it yesterday, every agent knows it today, in any language.
 **Repository:** https://github.com/Rokit12/dejafix
+**Live demo:** https://rokit12.github.io/dejafix/ (recorded run on hosted Meko with Claude; click the steps to replay it)
 **Demo video:** [docs/demo/dejafix.mp4](docs/demo/dejafix.mp4) (2:58)
 **Pitch deck:** 12 slides (PDF uploaded with the submission)
 
