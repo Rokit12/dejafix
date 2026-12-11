@@ -1,0 +1,75 @@
+{
+ "meta": {
+  "slug": "dejafix",
+  "name": "D\u00e9j\u00e0 Fix",
+  "theme": "Theme 2 \u00b7 Agentic support",
+  "tagline": "if one agent fixed it yesterday, every agent knows it today",
+  "steps": [
+   {
+    "id": "load_docs",
+    "label": "Load product docs",
+    "sub": "knowledge base"
+   },
+   {
+    "id": "first_half",
+    "label": "Work tickets 1\u201320",
+    "sub": "mostly first reports"
+   },
+   {
+    "id": "review",
+    "label": "QA agent reviews fixes",
+    "sub": "grounded fixes saved; the rest wait for a human"
+   },
+   {
+    "id": "second_half",
+    "label": "Work tickets 21\u201340",
+    "sub": "mostly repeats, some ES/FR"
+   }
+  ],
+  "metric_columns": [
+   "First-time",
+   "Repeat"
+  ],
+  "llm": "claude-sonnet-5-5",
+  "feed_title": "Tickets"
+ },
+ "steps": [
+  "load_docs",
+  "first_half",
+  "review",
+  "second_half"
+ ],
+ "frames": 5,
+ "log": [
+  {
+   "step": "load_docs",
+   "seconds": 0.1,
+   "result": {
+    "added_docs": 0,
+    "already_present": 3
+   }
+  },
+  {
+   "step": "first_half",
+   "seconds": 181.2,
+   "result": null
+  },
+  {
+   "step": "review",
+   "seconds": 54.1,
+   "result": {
+    "approved_by_qa": 16,
+    "left_for_human": 0
+   }
+  },
+  {
+   "step": "second_half",
+   "seconds": 96.3,
+   "result": null
+  }
+ ],
+ "repo": "https://github.com/Rokit12/dejafix",
+ "recorded": "2026-12-11",
+ "meko_mode": "cloud",
+ "llm": "claude-sonnet-5-5"
+}
